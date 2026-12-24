@@ -474,9 +474,52 @@ ul {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(240px, 0.9fr) minmax(176px, 200px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(176px, 200px);
   align-items: center;
-  gap: 28px;
+  gap: 32px;
+}
+
+/* --------------------------------------------------------------------------
+   Hero Page-Load Entrance Animations
+   -------------------------------------------------------------------------- */
+.hero-copy,
+.hero-stage-spacer,
+.hero-stats {
+  opacity: 0;
+  animation: heroEntrance 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-copy {
+  animation-delay: 0.05s;
+}
+
+.hero-stage-spacer {
+  animation-delay: 0.22s;
+}
+
+.hero-stats {
+  animation-delay: 0.4s;
+}
+
+@keyframes heroEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy,
+  .hero-stage-spacer,
+  .hero-stats {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .hero-copy {
@@ -605,6 +648,11 @@ ul {
   align-items: flex-end;
   justify-content: center;
   padding-bottom: 6px;
+}
+
+/* Shift the animated portrait slightly right so text stays visually separate */
+.hero-stage-spacer {
+  margin-left: 4%;
 }
 
 .floating-badge {
